@@ -140,6 +140,11 @@ export default defineConfig({
     reportCompressedSize: false,
     rollupOptions: {
       input: here('./standalone.html'),
+      // A classic script has no import.meta. Vite's preload helper mentions it anyway,
+      // so the bundler swaps in an empty object and warns eight times per build. Saying
+      // so here produces the same output without the noise. With inlineDynamicImports
+      // there is nothing to preload, so the helper's import.meta branches never run.
+      transform: { define: { 'import.meta': '{}' } },
       output: {
         format: 'iife',
         inlineDynamicImports: true,
