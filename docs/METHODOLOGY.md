@@ -49,15 +49,32 @@ the file's:
 | Confidence | Entries | What it means |
 |---|---|---|
 | `verified` | 33 | Checked against a price Microsoft prints, or last printed before the SKU left sale. 28 in September 2026, including the 1 July 2026 increase, and 5 in October 2026 |
-| `listed` | 9 | Microsoft's list price as partners quote it publicly, because Microsoft no longer prints one. At least 2 agreeing sources, checked October 2026 |
-| `reasoned` | 2 | Derived from a related SKU, with the derivation written out in the entry |
+| `listed` | 10 | Microsoft's list price as partners quote it publicly, because Microsoft does not print one. At least 2 agreeing sources. 9 checked October 2026, and Microsoft 365 E7 in December 2026 |
+| `reasoned` | 1 | Derived from a related SKU, with the derivation written out in the entry |
 | `unverified` | 0 | Seed data carried forward, because no public figure was found |
 
-The 9 listed entries are mostly the standalone Defender components. Microsoft now shows
+The 10 listed entries are mostly the standalone Defender components. Microsoft now shows
 those only inside the Defender Suite, so their standalone price comes from partners quoting
-Microsoft's list. Several of those partners draw on the same Microsoft price feed, so their
-agreement is less independent than the count suggests; anyone with a Partner Center or EA
-price sheet can confirm all 9 in one sitting.
+Microsoft's list. The tenth is Microsoft 365 E7, which Microsoft has not printed a price for
+since it launched in May 2026. Several of those partners draw on the same Microsoft price
+feed, so their agreement is less independent than the count suggests; anyone with a Partner
+Center or EA price sheet can confirm all 10 in one sitting.
+
+### Keeping the table current
+
+Every entry records the month it was last checked, in `$asOf`. CI fails when any entry is
+more than 180 days past the first day of that month, and warns in the 30 days before. The
+check depends on the date, so it can fail on a pull request that touched no price; the fix
+is to re-check the named entries against their sources and move `$asOf` forward, never to
+raise the limit. A weekly job runs the same check, so a price that ages out between pull
+requests is caught within a week.
+
+The same job watches packaging. It compares Microsoft's published licensing CSV with a saved
+baseline of which licences carry the service plans that make a scored control assessable,
+and opens an issue when a licence gains or loses one. A person then finds Microsoft's
+announcement and its effective date and, when the change unlocks a control on a licence
+tenants already hold, adds the dated, sourced entry described under
+[Newly entitled](#newly-entitled). Dates are never guessed from when the CSV changed.
 
 Every figure is the price for a 1-year commitment paid annually. Partners show an annual
 term billed monthly at about 5% more and month-to-month at about 20% more, so a tenant on

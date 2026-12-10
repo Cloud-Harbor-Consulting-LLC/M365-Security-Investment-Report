@@ -23,8 +23,8 @@ registration, add the new redirect URI before then: see
 > [!IMPORTANT]
 > **The shipped prices are list prices, not yours.** The table prices 44 SKUs: 33 checked
 > against a price Microsoft prints or last printed, including the increase effective
-> 1 July 2026, 9 quoted publicly by Microsoft partners because Microsoft no longer prints a
-> per-seat figure for them, mostly the standalone Defender components, and 2 inferred from
+> 1 July 2026, 10 quoted publicly by Microsoft partners because Microsoft does not print a
+> per-seat figure for them, mostly the standalone Defender components, and 1 inferred from
 > a related SKU. Every entry says which it is and cites its sources. List prices are almost always higher than
 > negotiated EA, MCA or CSP rates, so check or replace the table before any client
 > engagement. The report states which basis produced its figures, every time.

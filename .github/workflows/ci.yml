@@ -26,6 +26,10 @@ jobs:
         run: node scripts/check-doc-style.mjs
       - name: Price claims match the price table
         run: node scripts/check-price-claims.mjs
+      # Depends on today's date, so it can fail on a commit that touched no price. The fix
+      # is to re-check the named entries, never to raise the threshold.
+      - name: Prices checked within 180 days
+        run: node scripts/check-price-freshness.mjs
 
   app:
     name: App (engine parity + build)

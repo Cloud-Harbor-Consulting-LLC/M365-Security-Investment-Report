@@ -12,9 +12,9 @@
   "prices": [
     {
       "$note": "Microsoft 365 E7. Launched 1 May 2026 at a USD 99 list price per user per month on an annual term. E7 bundles E5, Microsoft 365 Copilot, Agent 365 and the Entra Suite. securityValueShare is derived rather than published: E5 contributes 0.4 of USD 60.00, which is USD 24.00, and the Entra Suite adds roughly USD 12.00 of identity and network security, so roughly a third of the USD 99 is security bearing. Copilot and Agent 365 are not. That is this tool's allocation model and a consultant should override it when the customer disagrees.",
-      "$source": "Widely reported at USD 99 list (Directions on Microsoft, SAMexpert, Valorem Reply). Not confirmed against a Microsoft-published price page.",
-      "$confidence": "reasoned",
-      "$asOf": "2026-05",
+      "$source": "Microsoft list price as quoted by partners, re-checked December 2026: TrustedTech (https://www.trustedtechteam.com/blogs/microsoft-365/how-much-is-microsoft-365-e7-pricing-2026, published 20 April 2026: list price USD 99, annual commitment) and Valorem Reply (https://www.reply.com/valorem-reply/en/resources/insights/blog/security/microsoft365-e7-what-enterprise-buyers-need-to-know: list price USD 99). SAMexpert (https://samexpert.com/microsoft-365-e7-licensing-guide/, updated 30 June 2026) agrees on USD 99. No Microsoft page read in December 2026 prints an E7 price. Partners also report CSP introductory discounts of 10 to 15 percent to 31 December 2026; those are promotions, not list.",
+      "$confidence": "listed",
+      "$asOf": "2026-12",
       "skuPartNumber": "MICROSOFT_365_E7",
       "monthlyPerSeat": 99.0,
       "securityValueShare": 0.35

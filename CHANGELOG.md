@@ -24,6 +24,14 @@ move, and the price table records the date and source of every entry.
   framed by the app itself, because MSAL's silent token renewal loads it in a hidden
   iframe. A test holds the header policy to the page's own. Pull requests that change the
   app get a preview address.
+- **A reference data watch.** CI now fails when any price in the table was last checked more
+  than 180 days ago, and warns in the 30 days before, so an unchecked price cannot sit in a
+  board pack unnoticed. A weekly job runs the same check and compares Microsoft's published
+  licensing CSV with a saved baseline of which licences carry the service plans that make a
+  scored control assessable. When a licence gains or loses one, it opens an issue for a
+  person to add the dated, sourced packaging change, so the newly entitled flag stays
+  current without guessing at dates. It reads public data only and never edits the
+  repository.
 
 ### Changed
 
@@ -51,6 +59,11 @@ move, and the price table records the date and source of every entry.
   against the HTML element, so the 3 side panels (Pricing, Compare and Exports) are now a
   `div` with `role="dialog"` rather than an `aside`; a screen reader announces them as
   before, because the role already replaced the `aside`.
+- **Microsoft 365 E7's price is now `listed`, re-checked December 2026.** It stays at USD 99.
+  It was `reasoned` and dated May 2026, the only entry the new freshness check would have
+  failed. Microsoft still prints no E7 price, but 2 partners publicly quote USD 99 as
+  Microsoft's list price, which meets the bar for `listed`. No figure moves. The table is
+  now 33 verified, 10 listed and 1 reasoned.
 
 ## [1.1.0] - 2026-11-02
 

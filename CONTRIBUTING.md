@@ -145,7 +145,16 @@ front of a CFO and nobody can tell by looking.
 
 Prices go stale. A price correction should say what it is as at. A price Microsoft prints
 is `verified`. When Microsoft no longer prints one, a price may be marked `listed` if at
-least 2 partners publicly quote the same list price, and the entry names them.
+least 2 partners publicly quote the same list price, and the entry names them. CI fails
+when an entry's `$asOf` is more than 180 days old: re-check it and move `$asOf` forward.
+
+Packaging goes stale too. A weekly job compares Microsoft's licensing CSV with
+`scripts/reference-watch/service-plan-baseline.json` and opens an issue labelled
+`reference-watch` when a licence gains or loses a plan that makes a scored control
+assessable. To close one, add the dated, sourced `packagingChanges` entry if the change
+needs one, then run `node scripts/watch-service-plans.mjs --update` and commit the new
+baseline in the same pull request. Run `--update` too whenever you add a service plan to
+`feature-map.json`, or the test that holds the two in step fails.
 
 ---
 
