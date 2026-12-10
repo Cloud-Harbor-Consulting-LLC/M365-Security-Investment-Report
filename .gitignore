@@ -45,3 +45,4 @@ desktop.ini
 # would put a build artifact in review and let it drift from the code it came from.
 app/src/standalone/template.html
 app/.standalone-build/
+reference-watch-report.md

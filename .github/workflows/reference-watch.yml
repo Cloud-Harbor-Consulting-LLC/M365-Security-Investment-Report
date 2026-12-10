@@ -1,0 +1,68 @@
+name: Reference watch
+
+# Weekly check that the shipped reference data still matches Microsoft.
+#
+# Two halves, both reading public data only:
+# - Prices: the same freshness check CI runs on every pull request, run here as well so a
+#   price that goes stale between pull requests is caught within a week.
+# - Packaging: Microsoft's licensing CSV compared with the saved baseline. When a licence
+#   gains or loses a service plan that makes a scored control assessable, an issue is opened
+#   (or the open one updated) for a person to add the dated, sourced packagingChanges entry.
+#
+# Nothing here edits the repository. The baseline is updated in a pull request, by the
+# person who handled the change, with "node scripts/watch-service-plans.mjs --update".
+
+on:
+  schedule:
+    # Tuesdays 08:30 UTC: clear of Monday's Dependabot batch, and Microsoft's CSV is usually
+    # refreshed early in the week.
+    - cron: '30 8 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Only to open or update the reference-watch issue and create its label. No write to
+  # code, pull requests or settings.
+  issues: write
+
+concurrency:
+  group: reference-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Prices and packaging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Price freshness
+        run: node scripts/check-price-freshness.mjs
+
+      - name: Service plans against the baseline
+        id: plans
+        # Runs even when a price is stale, so one problem does not hide the other.
+        if: ${{ !cancelled() }}
+        run: node scripts/watch-service-plans.mjs
+
+      - name: Open or update the issue
+        if: ${{ !cancelled() && steps.plans.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          label=reference-watch
+          gh label create "$label" --color FBCA04 \
+            --description "Microsoft changed a licence's service plans; reference data needs review" \
+            --force >/dev/null
+          title="Reference watch: licence service plans changed"
+          existing=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file reference-watch-report.md
+            echo "Updated issue #$existing"
+          else
+            gh issue create --title "$title" --label "$label" --body-file reference-watch-report.md
+          fi
