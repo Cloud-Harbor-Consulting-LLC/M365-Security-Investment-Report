@@ -15,7 +15,7 @@ import {
   type ReportModel,
 } from '@/engine';
 import { downloadJson, downloadText } from '@/download';
-import { catalog, cloneConfig, featureMap, listPriceList, riskModel } from '@/data/reference';
+import { catalog, clickPaths, cloneConfig, featureMap, listPriceList, riskModel } from '@/data/reference';
 import { parseSnapshot, type Snapshot } from '@/model/snapshot';
 import { compareWith, readEarlierRun } from '@/comparison';
 import type { RunComparison } from '@/engine/compare';
@@ -117,7 +117,7 @@ export function App(): JSX.Element {
     try {
       return analyze({ snapshot, config: cloneConfig(), catalog, priceList: listPriceList,
       featureMap,
-      riskModel, overrides });
+      riskModel, clickPaths, overrides });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       return null;

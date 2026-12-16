@@ -32,6 +32,14 @@ move, and the price table records the date and source of every entry.
   person to add the dated, sourced packaging change, so the newly entitled flag stays
   current without guessing at dates. It reads public data only and never edits the
   repository.
+- **Where to close each gap.** For 18 of the highest-value gaps, "How to close this" now
+  says where to go: the portal, the menus in order, and the setting, each with the
+  Microsoft Learn page it came from and that page's date. Where Microsoft's own link only
+  opens the Secure Score page and Learn gives a direct one, the report links straight to
+  the setting; a specific Microsoft link is kept. The route is also in the roadmap CSV, in a
+  new "Where to do it" column, and in the JSON export. Routes Learn states only in part, or
+  that were put together from more than one Learn page, say so. The other gaps keep
+  Microsoft's guidance and link as before. No figure or ordering changes.
 
 ### Changed
 

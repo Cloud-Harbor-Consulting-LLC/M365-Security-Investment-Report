@@ -1,3 +1,4 @@
+import { NO_CLICK_PATHS, bestActionUrl, clickPathFor, clickPathIndex, type ClickPath, type ClickPaths } from './clickPaths';
 import type { CapabilityRow, NewlyEntitled } from './features';
 import type { InventoryRow } from './inventory';
 import type { TenantUser } from '@/model/snapshot';
@@ -352,6 +353,8 @@ export interface RoadmapStep {
   costSkuName: string | null;
   actionUrl: string | null;
   remediation: string | null;
+  /** Where in the admin portals this is done, when the shipped click-paths cover it. */
+  clickPath: ClickPath | null;
   /** Set when a recent packaging change is the only reason the tenant has this control. */
   newlyEntitled: NewlyEntitled | null;
 }
@@ -367,13 +370,16 @@ export interface RoadmapStep {
 export function buildRoadmap(
   rows: CapabilityRow[],
   byControl: Map<string, ControlRisk>,
+  clickPaths: ClickPaths = NO_CLICK_PATHS,
 ): RoadmapStep[] {
+  const paths = clickPathIndex(clickPaths);
   return rows
     .filter((r) => r.state !== 'deployed')
     .map((r) => {
       const riskRetired = byControl.get(r.controlName)?.retiredIfDeployed ?? 0;
       const spendUnlocked = r.unlockableSpend;
       const effort = effortWeight(r.implementationCost, r.userImpact);
+      const clickPath = clickPathFor(paths, r.controlName);
       return {
         controlName: r.controlName,
         displayName: r.displayName,
@@ -386,8 +392,9 @@ export function buildRoadmap(
         effort,
         ratio: (riskRetired + (spendUnlocked ?? 0)) / effort,
         costSkuName: r.costSkuName,
-        actionUrl: r.actionUrl,
+        actionUrl: bestActionUrl(r.actionUrl, clickPath),
         remediation: r.remediation,
+        clickPath,
         newlyEntitled: r.newlyEntitled,
       };
     })

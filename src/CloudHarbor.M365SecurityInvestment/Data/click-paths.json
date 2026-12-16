@@ -1,0 +1,179 @@
+{
+  "$comment": "Portal navigation for the remediation roadmap: where an administrator goes to close a gap. Keyed by Secure Score control id, matched without regard to case. Each path is worded as Microsoft Learn words it, with the Learn page it came from and that page's update date. Microsoft's own control profile already carries an actionUrl, often only the Secure Score page; a deepLink here is used only where Learn gives one. confidence: 'documented' means Learn states the path; 'assembled' means it was put together from more than one Learn page; 'partial' means Learn states only part of it. Portal menus change: re-check a path in a live admin centre when its Learn page changes, and before each release.",
+  "schemaVersion": 1,
+  "asOf": "2026-12",
+  "paths": {
+    "BlockLegacyAuthentication": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Conditional Access", "Policies", "New policy"],
+      "setting": "Conditions > Client apps: Exchange ActiveSync clients and Other clients; Grant: Block access",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/conditional-access/policy-block-legacy-authentication",
+      "learnUpdated": "2026-03-25",
+      "confidence": "documented"
+    },
+    "SelfServicePasswordReset": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Password reset", "Properties"],
+      "setting": "Self service password reset enabled: All, then Save",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/authentication/tutorial-enable-sspr",
+      "learnUpdated": "2026-05-08",
+      "confidence": "documented"
+    },
+    "mdo_safelinksforOfficeApps": {
+      "portal": "Microsoft Defender portal",
+      "steps": ["Email & collaboration", "Policies & rules", "Threat policies", "Safe Links"],
+      "setting": "In the policy's URL & click protection settings, the Office 365 apps section",
+      "deepLink": "https://security.microsoft.com/safelinksv2",
+      "learnUrl": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
+      "learnUpdated": "2026-12-05",
+      "confidence": "documented"
+    },
+    "mdo_safelinksforemail": {
+      "portal": "Microsoft Defender portal",
+      "steps": ["Email & collaboration", "Policies & rules", "Threat policies", "Safe Links"],
+      "setting": "In the policy's URL & click protection settings, the Email section",
+      "deepLink": "https://security.microsoft.com/safelinksv2",
+      "learnUrl": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
+      "learnUpdated": "2026-12-05",
+      "confidence": "documented"
+    },
+    "AdminMFAV2": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Conditional Access", "Policies", "New policy"],
+      "setting": "Users > Include > Directory roles: the administrator roles; Grant: Require multifactor authentication, or an authentication strength",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/conditional-access/policy-old-require-mfa-admin",
+      "learnUpdated": "2026-03-25",
+      "confidence": "documented"
+    },
+    "mdo_safeattachments": {
+      "portal": "Microsoft Defender portal",
+      "steps": ["Email & collaboration", "Policies & rules", "Threat policies", "Safe Attachments"],
+      "setting": "Create a policy (name, users and domains, settings), or apply the Built-in protection preset to everyone. Allow up to 30 minutes",
+      "deepLink": "https://security.microsoft.com/safeattachmentv2",
+      "learnUrl": "https://learn.microsoft.com/defender-office-365/safe-attachments-policies-configure",
+      "learnUpdated": "2026-12-05",
+      "confidence": "documented"
+    },
+    "SigninRiskPolicy": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Conditional Access", "Policies", "New policy"],
+      "setting": "Conditions > Sign-in risk: High and Medium; Grant: Require multifactor authentication. The legacy ID Protection risk policies retired on 1 October 2026, so this now lives in Conditional Access",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/id-protection/howto-identity-protection-configure-risk-policies",
+      "learnUpdated": "2026-12-08",
+      "confidence": "documented"
+    },
+    "UserRiskPolicy": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Conditional Access", "Policies", "New policy"],
+      "setting": "Conditions > User risk: High; Grant: Require risk remediation. The legacy ID Protection risk policies retired on 1 October 2026, so this now lives in Conditional Access",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/id-protection/howto-identity-protection-configure-risk-policies",
+      "learnUpdated": "2026-12-08",
+      "confidence": "documented"
+    },
+    "aad_limited_administrative_roles": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Roles & admins", "All roles"],
+      "setting": "Filter by Service, then move administrators from broad roles to the narrowest role that covers their work",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices",
+      "learnUpdated": "2026-06-01",
+      "confidence": "documented"
+    },
+    "RoleOverlap": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Roles & admins", "Global Administrator", "Assignments"],
+      "setting": "Select the role name, not its checkbox. Learn recommends fewer than 5 Global Administrators",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/role-based-access-control/view-assignments",
+      "learnUpdated": "2026-02-25",
+      "confidence": "documented"
+    },
+    "spo_external_sharing_managed": {
+      "portal": "SharePoint admin center",
+      "steps": ["Policies", "Sharing"],
+      "setting": "External sharing: set the level for SharePoint and OneDrive, then Save",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "learnUpdated": "2026-07-01",
+      "confidence": "documented"
+    },
+    "mdo_autoforwardingmode": {
+      "portal": "Microsoft Defender portal",
+      "steps": ["Email & collaboration", "Policies & rules", "Threat policies", "Anti-spam"],
+      "setting": "Outbound spam policy > Protection settings > Forwarding rules > Automatic forwarding rules: Off - Forwarding is disabled. Set it explicitly; the default, Automatic, is ambiguous",
+      "deepLink": "https://security.microsoft.com/antispam",
+      "learnUrl": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-external-email-forwarding",
+      "learnUpdated": "2026-12-05",
+      "confidence": "documented"
+    },
+    "mdo_blockmailforward": {
+      "portal": "Microsoft Defender portal",
+      "steps": ["Email & collaboration", "Policies & rules", "Threat policies", "Anti-spam"],
+      "setting": "Outbound spam policy > Protection settings > Forwarding rules > Automatic forwarding rules: Off - Forwarding is disabled",
+      "deepLink": "https://security.microsoft.com/antispam",
+      "learnUrl": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-external-email-forwarding",
+      "learnUpdated": "2026-12-05",
+      "confidence": "assembled",
+      "$confidence": "Matched to the outbound spam forwarding setting by the control's name; Learn does not tie this Secure Score id to the setting. Walk it in a live tenant."
+    },
+    "dlp_datalossprevention": {
+      "portal": "Microsoft Purview portal",
+      "steps": ["Data loss prevention", "Policies", "Create policy"],
+      "setting": "Choose Enterprise applications & devices, then the locations to cover. Start in simulation mode before turning the policy on",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/purview/dlp-create-policy-cc-email",
+      "learnUpdated": "2026-12-08",
+      "confidence": "documented"
+    },
+    "mdo_antiphishingpolicies": {
+      "portal": "Microsoft Defender portal",
+      "steps": ["Email & collaboration", "Policies & rules", "Threat policies", "Anti-phishing"],
+      "setting": "Create a policy, or edit the default one",
+      "deepLink": "https://security.microsoft.com/antiphishing",
+      "learnUrl": "https://learn.microsoft.com/defender-office-365/anti-phishing-policies-mdo-configure",
+      "learnUpdated": "2026-12-05",
+      "confidence": "documented"
+    },
+    "exo_mailboxaudit": {
+      "portal": "Microsoft Purview portal",
+      "steps": ["Audit"],
+      "setting": "If prompted, Start recording user and admin activity. This is the tenant-wide switch; it is on by default except for some small-business licences",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "learnUpdated": "2026-12-08",
+      "confidence": "documented"
+    },
+    "MFARegistrationV2": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Authentication methods", "Policies"],
+      "setting": "Enable the methods users should register. Learn no longer shows where the registration campaign, which prompts users to register, sits",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-methods-manage",
+      "learnUpdated": "2026-03-27",
+      "confidence": "partial"
+    },
+    "spo_idle_session_timeout": {
+      "portal": "SharePoint admin center",
+      "steps": ["Access control", "Idle session sign-out"],
+      "setting": "Turn on Sign out inactive users automatically, then Save. Needs Entra ID P1. The Microsoft 365 admin center's own idle session timeout, under Settings > Org settings > Security & privacy, covers every web app and overrides this one",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/sharepoint/sign-out-inactive-users",
+      "learnUpdated": "2026-07-01",
+      "confidence": "documented"
+    },
+    "aad_phishing_MFA_strength": {
+      "portal": "Microsoft Entra admin center",
+      "steps": ["Entra ID", "Conditional Access", "Policies", "New policy"],
+      "setting": "Users > Include > Directory roles: the administrator roles; Grant: Require authentication strength, Phishing-resistant MFA strength",
+      "deepLink": null,
+      "learnUrl": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths",
+      "learnUpdated": "2026-06-26",
+      "confidence": "assembled"
+    }
+  }
+}

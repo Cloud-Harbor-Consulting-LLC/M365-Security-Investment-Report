@@ -542,6 +542,40 @@ ul.priceable li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap
   font-size: 0.8rem;
   font-weight: 400;
 }
+/* Portal navigation for a gap: the menus in order, then the setting. */
+.click-path {
+  margin-top: 0.5rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.click-path__label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.click-path__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.click-path__steps li + li::before {
+  content: '\203A';
+  padding: 0 0.4rem;
+  color: var(--ink-2);
+}
+.click-path__setting {
+  margin: 0.3rem 0 0;
+}
+.click-path__source {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
 .guidance-details .guidance {
   margin-top: 0.5rem;
   font-weight: 400;

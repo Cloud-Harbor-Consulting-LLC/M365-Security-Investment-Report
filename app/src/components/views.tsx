@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 
 import type { ReportModel } from '@/engine';
 import type { NewlyEntitled } from '@/engine/features';
+import type { ClickPath } from '@/engine/clickPaths';
 import { describeScale } from '@/engine/risk';
 import { count, money, percent, plainText, shortDate } from '@/format';
 import { Tile } from './Tile';
@@ -385,6 +386,35 @@ const names = (xs: string[]): string =>
   xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 
 /** The flag on a control Microsoft added to a licence the tenant already held. */
+/**
+ * Where in the admin portals to close a gap. Shown with Microsoft's own guidance, never
+ * instead of it. A path Learn only partly states, or that was put together from more than
+ * one Learn page, says so, so nobody mistakes it for a checked route.
+ */
+function ClickPathBlock({ path }: { path: ClickPath }): JSX.Element {
+  return (
+    <div class="click-path">
+      <span class="click-path__label">Where to do it</span>
+      <ol class="click-path__steps" aria-label={`Navigation in the ${path.portal}`}>
+        {[path.portal, ...path.steps].map((step, i) => (
+          <li key={i}>{step}</li>
+        ))}
+      </ol>
+      <p class="click-path__setting">{path.setting}</p>
+      <p class="click-path__source">
+        From{' '}
+        <a href={path.learnUrl} target="_blank" rel="noreferrer noopener">
+          Microsoft Learn
+        </a>
+        , updated {path.learnUpdated}.
+        {path.confidence === 'assembled' && ' Put together from more than one Learn page.'}
+        {path.confidence === 'partial' && ' Learn states only part of this route.'}
+        {' '}Portal menus change; if a menu has moved, follow the Learn page.
+      </p>
+    </div>
+  );
+}
+
 function NewlyEntitledPill({ n }: { n: NewlyEntitled }): JSX.Element {
   return (
     <span
@@ -412,6 +442,8 @@ export function FeaturesView({ model }: ViewProps): JSX.Element {
 
   const services = [...new Set(features.rows.map((r) => r.service))].sort();
 
+  // The roadmap carries the click-path and the better link for each gap.
+  const stepFor = new Map(model.roadmap.map((s) => [s.controlName, s]));
   const shown = features.rows.filter((r) => {
     if (stateFilter !== 'all' && r.state !== stateFilter) return false;
     if (newOnly && !r.newlyEntitled) return false;
@@ -630,14 +662,17 @@ export function FeaturesView({ model }: ViewProps): JSX.Element {
                       <span class="sub">{r.service}</span>
                       {/* Microsoft's own guidance, kept with the row it belongs to.
                           Collapsed, because it runs long. */}
-                      {r.state !== 'deployed' && r.remediation && (
+                      {r.state !== 'deployed' && (r.remediation || stepFor.get(r.controlName)?.clickPath) && (
                         <details class="guidance-details">
                           <summary>How to close this</summary>
-                          <div class="guidance">{plainText(r.remediation)}</div>
-                          {r.actionUrl && (
+                          {stepFor.get(r.controlName)?.clickPath && (
+                            <ClickPathBlock path={stepFor.get(r.controlName)!.clickPath!} />
+                          )}
+                          {r.remediation && <div class="guidance">{plainText(r.remediation)}</div>}
+                          {(stepFor.get(r.controlName)?.actionUrl ?? r.actionUrl) && (
                             <a
                               class="guidance-link"
-                              href={r.actionUrl}
+                              href={(stepFor.get(r.controlName)?.actionUrl ?? r.actionUrl)!}
                               target="_blank"
                               rel="noreferrer noopener"
                             >
@@ -1008,10 +1043,11 @@ export function RoadmapView({ model }: ViewProps): JSX.Element {
                         </>
                       )}
                     </span>
-                    {s.remediation && (
+                    {(s.remediation || s.clickPath) && (
                       <details class="guidance-details">
                         <summary>How to close this</summary>
-                        <div class="guidance">{plainText(s.remediation)}</div>
+                        {s.clickPath && <ClickPathBlock path={s.clickPath} />}
+                        {s.remediation && <div class="guidance">{plainText(s.remediation)}</div>}
                         {s.actionUrl && (
                           <a
                             class="guidance-link"

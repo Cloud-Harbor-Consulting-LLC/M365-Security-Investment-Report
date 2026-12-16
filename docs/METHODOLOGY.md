@@ -169,6 +169,23 @@ argument can afford.
 One consequence: a control Microsoft does not score for your tenant is invisible to this
 report. The report says how many, so the scored set is never presented as everything.
 
+### Where to close a gap
+
+Each gap's "How to close this" shows Microsoft's own remediation text and link, from the
+same Secure Score control profile. Microsoft's link often opens only the Secure Score page,
+so for 18 high-value gaps the report adds a click-path from `click-paths.json`: the portal,
+the menus in order, and the setting, each worded as Microsoft Learn words it and dated by
+the Learn page it came from.
+
+- **A direct link is used only where Learn gives one**, and only when Microsoft's own link
+  is missing or generic. A specific Microsoft link is kept.
+- **Confidence is stated.** Most routes are as Learn states them. A route put together from
+  more than one Learn page, or one Learn states only in part, says so on screen.
+- **Navigation only.** A click-path never changes a figure or the order of the roadmap.
+- **Portal menus move.** Each route is walked in a live admin centre before every release
+  (see the [release checklist](RELEASE-CHECKLIST.md)); if a menu has moved, the Learn page
+  linked beside it is the authority.
+
 ---
 
 ## 5. Spend realized
