@@ -10,10 +10,12 @@ import priceListJson from '@data/pricelist.json';
 import defaultConfigJson from '@data/default-config.json';
 import featureMapJson from '@data/feature-map.json';
 import riskModelJson from '@data/risk-model.json';
+import clickPathsJson from '@data/click-paths.json';
 
 import { stripDocKeys, type Config, type PriceList, type SkuCatalog } from '@/model/reference';
 import type { FeatureMap } from '@/engine/features';
 import type { RiskModel } from '@/engine/risk';
+import type { ClickPaths } from '@/engine/clickPaths';
 
 // Every file, not only the config. These carry documentation in keys beginning with $:
 // why a control maps to the service plan it does, where a price came from, what a marker
@@ -25,6 +27,7 @@ export const catalog = stripDocKeys(catalogJson as SkuCatalog);
 export const listPriceList = stripDocKeys(priceListJson as PriceList);
 export const featureMap = stripDocKeys(featureMapJson as unknown as FeatureMap);
 export const riskModel = stripDocKeys(riskModelJson as unknown as RiskModel);
+export const clickPaths = stripDocKeys(clickPathsJson as unknown as ClickPaths);
 export const defaultConfig = stripDocKeys(defaultConfigJson as unknown as Config);
 
 /** A deep-enough clone so callers can apply overrides without mutating the defaults. */

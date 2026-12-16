@@ -1,3 +1,4 @@
+import { NO_CLICK_PATHS, type ClickPaths } from './clickPaths';
 import type { OrganizationData, Snapshot } from '@/model/snapshot';
 import type { Config, PriceList, SkuCatalog } from '@/model/reference';
 import { resolveInventory, type InventoryRow } from './inventory';
@@ -72,6 +73,8 @@ export interface AnalyzeInput {
   priceList: PriceList;
   featureMap: FeatureMap;
   riskModel: RiskModel;
+  /** Portal navigation for roadmap steps. Optional: without it, steps keep Microsoft's own link. */
+  clickPaths?: ClickPaths;
   /** Prices the user supplied. Layered over the shipped table, never into it. */
   overrides?: Overrides;
 }
@@ -90,6 +93,7 @@ export function analyze({
   priceList,
   featureMap,
   riskModel,
+  clickPaths = NO_CLICK_PATHS,
   overrides = NO_OVERRIDES,
 }: AnalyzeInput): ReportModel {
   const skuCollector = snapshot.Collectors.subscribedSkus;
@@ -200,7 +204,7 @@ export function analyze({
     // A user list from a degraded collection is still complete; only sign-in times are missing.
     headcount: estimateHeadcount(userCollector?.Available ? (userCollector.Data ?? null) : null, inventory),
   });
-  const roadmap = buildRoadmap(features.rows, byControl);
+  const roadmap = buildRoadmap(features.rows, byControl, clickPaths);
 
   return {
     schemaVersion: '1.0',

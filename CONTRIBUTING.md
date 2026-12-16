@@ -127,6 +127,7 @@ Corrections here matter as much as code.
 | `feature-map.json` | Secure Score controls, and the service plans that entitle them |
 | `pricelist.json` | Public list prices per SKU, each with its own `$source` and `$confidence` |
 | `risk-model.json` | Threat likelihood and impact assumptions, and how impact is sized to a tenant |
+| `click-paths.json` | Where in the admin portals each gap is closed, each route with its Learn page and date |
 
 ### The evidence bar
 

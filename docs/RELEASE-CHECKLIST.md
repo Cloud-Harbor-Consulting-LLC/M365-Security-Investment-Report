@@ -50,18 +50,21 @@ produces: see [CONTRIBUTING.md](../CONTRIBUTING.md#never-commit-or-attach-a-tena
     matches.
 13. [ ] **Since last review.** Drop an earlier snapshot of the same tenant. The comparison
     opens and its dates are right.
+14. [ ] **Click-paths.** Walk every route in `click-paths.json` once in the admin centres.
+    Each menu exists, in that order, and the setting is where it says. Fix any that moved,
+    with the Learn page and its date, before the release PR.
 
 ## Look and feel
 
-14. [ ] **Both themes.** Switch the system between light and dark. Every view reads cleanly.
-15. [ ] **768px.** Narrow the window to about tablet width. Nothing spills sideways off the
+15. [ ] **Both themes.** Switch the system between light and dark. Every view reads cleanly.
+16. [ ] **768px.** Narrow the window to about tablet width. Nothing spills sideways off the
     page, and 4 tiles sit 2 by 2.
-16. [ ] **Keyboard only.** From the landing page, Tab reaches every button, including
+17. [ ] **Keyboard only.** From the landing page, Tab reaches every button, including
     "choose files", and every focused control shows a visible ring.
 
 ## PowerShell tier
 
-17. [ ] **Collector.** Run `Get-CHSISnapshot -Path snapshot.json` against the same tenant.
+18. [ ] **Collector.** Run `Get-CHSISnapshot -Path snapshot.json` against the same tenant.
     It finishes without errors, and the file opens in the app with the same figures as the
     browser run.
 

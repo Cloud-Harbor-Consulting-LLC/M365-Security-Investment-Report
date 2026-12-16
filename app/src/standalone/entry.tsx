@@ -32,7 +32,7 @@ import {
   type ReportModel,
 } from '@/engine';
 import { downloadJson } from '@/download';
-import { catalog, cloneConfig, featureMap, listPriceList, riskModel } from '@/data/reference';
+import { catalog, clickPaths, cloneConfig, featureMap, listPriceList, riskModel } from '@/data/reference';
 import type { Snapshot } from '@/model/snapshot';
 import { compareWith } from '@/comparison';
 
@@ -98,6 +98,7 @@ function StandaloneApp({ boot }: { boot: Boot }): JSX.Element {
         priceList: listPriceList,
         featureMap,
         riskModel,
+        clickPaths,
         overrides,
       }),
     [overrides],

@@ -2,6 +2,7 @@ import type { ReportModel } from './index';
 import type { RunComparison } from './compare';
 import { toCsv, type CsvColumn } from './csv';
 import { describeScale } from './risk';
+import { describeClickPath } from './clickPaths';
 
 /**
  * Getting the analysis out of the browser.
@@ -255,6 +256,7 @@ export function exportSections(model: ReportModel, comparison?: RunComparison | 
       { header: 'User impact', value: (r) => r.userImpact ?? '' },
       { header: 'Licence', value: (r) => r.costSkuName ?? '' },
       { header: 'Action URL', value: (r) => r.actionUrl ?? '' },
+      { header: 'Where to do it', value: (r) => (r.clickPath ? describeClickPath(r.clickPath) : '') },
     ];
     const ordered = model.roadmap.map((s, i) => ({ ...s, order: i + 1 }));
     const cols = roadmapCols.map((c) =>
