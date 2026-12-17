@@ -303,7 +303,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
 ## Roadmap beyond v1.0
 
-- **Per-gap remediation navigation.** Exact portal click-paths instead of Learn links.
+- **Click-paths for every gap.** v1.2 adds portal click-paths for 18 of the highest-value
+  gaps; the rest still show Microsoft's own guidance and link.
 - **Direct policy evidence.** Reading Conditional Access and Defender policy objects, at
   the cost of additional scopes. v1.0 relies on Secure Score to keep the consent dialog
   short.
