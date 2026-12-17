@@ -17,13 +17,13 @@ move, and the price table records the date and source of every entry.
 
 ### Added
 
-- The app also deploys to Azure Static Web Apps, alongside GitHub Pages. That copy is
-  served with HTTP security headers, which GitHub Pages cannot send: the same
-  Content-Security-Policy as the page plus a rule that no other site may frame it, HSTS,
-  `nosniff`, `no-referrer` and a Permissions-Policy. The sign-in redirect page may be
-  framed by the app itself, because MSAL's silent token renewal loads it in a hidden
-  iframe. A test holds the header policy to the page's own. Pull requests that change the
-  app get a preview address.
+- **HTTP security headers, from a new host.** The app now deploys to Azure Static Web Apps,
+  which serves the new address (see Changed), as well as to GitHub Pages. Azure sends HTTP
+  security headers, which GitHub Pages cannot: the same Content-Security-Policy as the page
+  plus a rule that no other site may frame it, HSTS, `nosniff`, `no-referrer` and a
+  Permissions-Policy. The sign-in redirect page may be framed by the app itself, because
+  MSAL's silent token renewal loads it in a hidden iframe. A test holds the header policy to
+  the page's own. Pull requests that change the app get a preview address.
 - **A reference data watch.** CI now fails when any price in the table was last checked more
   than 180 days ago, and warns in the 30 days before, so an unchecked price cannot sit in a
   board pack unnoticed. A weekly job runs the same check and compares Microsoft's published
@@ -39,7 +39,9 @@ move, and the price table records the date and source of every entry.
   the setting; a specific Microsoft link is kept. The route is also in the roadmap CSV, in a
   new "Where to do it" column, and in the JSON export. Routes Learn states only in part, or
   that were put together from more than one Learn page, say so. The other gaps keep
-  Microsoft's guidance and link as before. No figure or ordering changes.
+  Microsoft's guidance and link as before. No figure or ordering changes. The
+  [release checklist](docs/RELEASE-CHECKLIST.md) gains a check to walk every route in a
+  live admin centre before each release, so it now has 18.
 
 ### Changed
 
@@ -52,7 +54,6 @@ move, and the price table records the date and source of every entry.
   [Moving to the new address](docs/APP-REGISTRATION.md#moving-to-the-new-address). The
   README, the app registration guide and script, and the link in the PowerShell HTML report
   now use the new address.
-
 - **App Governance entitlement settled.** Its 2 Secure Score controls are now entitled by
   full Defender for Cloud Apps (`ADALLOM_S_STANDALONE`: standalone, EMS E5, Microsoft 365
   E5, the Defender and Purview Suites, the F5 add-ons) and no longer by Office 365 Cloud App
@@ -63,15 +64,20 @@ move, and the price table records the date and source of every entry.
   without them. It rises if they were not in place and falls if they were. Tenants with any
   full Defender for Cloud Apps licence, and the sample tenants, are unchanged. Sources are in
   [CONTROL-ENTITLEMENTS.md](docs/CONTROL-ENTITLEMENTS.md#66-app-governance-settled-november-2026).
-- `preact` 10.29.8 to 11.0.0. Nothing changes for a user. Preact 11 checks ARIA roles
-  against the HTML element, so the 3 side panels (Pricing, Compare and Exports) are now a
-  `div` with `role="dialog"` rather than an `aside`; a screen reader announces them as
-  before, because the role already replaced the `aside`.
+  No entitlement is marked Open any more.
 - **Microsoft 365 E7's price is now `listed`, re-checked December 2026.** It stays at USD 99.
   It was `reasoned` and dated May 2026, the only entry the new freshness check would have
   failed. Microsoft still prints no E7 price, but 2 partners publicly quote USD 99 as
   Microsoft's list price, which meets the bar for `listed`. No figure moves. The table is
   now 33 verified, 10 listed and 1 reasoned.
+- `preact` 10.29.8 to 11.3.0. Nothing changes for a user. Preact 11 checks ARIA roles
+  against the HTML element, so the 3 side panels (Pricing, Compare and Exports) are now a
+  `div` with `role="dialog"` rather than an `aside`; a screen reader announces them as
+  before, because the role already replaced the `aside`.
+- `@azure/msal-browser` 5.26.0 to 5.31.0. Sign-in looks and behaves as before.
+- Build and test tooling updated (Vite 8.4, Vitest 5.1, jsdom 31). The standalone build no
+  longer prints 8 `import.meta` warnings; its output is byte-for-byte the same. Nothing
+  changes for a user.
 
 ## [1.1.0] - 2026-11-02
 

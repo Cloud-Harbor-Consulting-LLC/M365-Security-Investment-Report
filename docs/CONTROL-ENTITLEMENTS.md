@@ -32,7 +32,8 @@ still decides *which* licences qualify; it no longer decides which one pays.
 
 - **Verified.** Read from a named Microsoft Learn page, cited inline.
 - **Reasoned.** Follows from a cited statement, but Microsoft does not state it per control.
-- **Open.** Not settled, and flagged rather than given a dollar figure. Listed in §6.
+- **Open.** Not settled, and flagged rather than given a dollar figure. Listed in §6. None
+  is open now: the last, App Governance, was settled in November 2026 (§6.6).
 
 ---
 
