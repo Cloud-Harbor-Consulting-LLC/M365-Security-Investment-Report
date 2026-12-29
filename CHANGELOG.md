@@ -74,10 +74,17 @@ move, and the price table records the date and source of every entry.
   against the HTML element, so the 3 side panels (Pricing, Compare and Exports) are now a
   `div` with `role="dialog"` rather than an `aside`; a screen reader announces them as
   before, because the role already replaced the `aside`.
-- `@azure/msal-browser` 5.26.0 to 5.31.0. Sign-in looks and behaves as before.
+- `@azure/msal-browser` 5.26.0 to 5.32.0. Sign-in looks and behaves as before.
 - Build and test tooling updated (Vite 8.4, Vitest 5.1, jsdom 31). The standalone build no
   longer prints 8 `import.meta` warnings; its output is byte-for-byte the same. Nothing
   changes for a user.
+
+### Fixed
+
+- **"Start over" can now read a different tenant.** Signing in again in the same tab reused
+  the account from the last report, so a second tenant's domain was ignored and the first
+  tenant was read again. Every sign-in now clears the last account's tokens and asks which
+  account to use, and "Start over" also forgets the last tenant typed.
 
 ## [1.1.0] - 2026-11-02
 

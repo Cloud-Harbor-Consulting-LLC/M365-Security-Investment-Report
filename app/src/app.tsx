@@ -18,6 +18,7 @@ import { downloadJson, downloadText } from '@/download';
 import { catalog, clickPaths, cloneConfig, featureMap, listPriceList, riskModel } from '@/data/reference';
 import { parseSnapshot, type Snapshot } from '@/model/snapshot';
 import { compareWith, readEarlierRun } from '@/comparison';
+import { forgetTenant } from '@/graph/session';
 import type { RunComparison } from '@/engine/compare';
 import { Portfolio } from '@/components/Portfolio';
 import { buildPortfolio, portfolioCsv, rowFor, type DroppedFile, type Portfolio as PortfolioData } from '@/portfolio';
@@ -100,6 +101,7 @@ export function App(): JSX.Element {
     setPortfolio(null);
     setPortfolioFiles([]);
     setOpenTenant(null);
+    forgetTenant();
     setScreen('landing');
   };
 

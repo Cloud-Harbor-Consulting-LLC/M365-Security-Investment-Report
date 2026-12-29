@@ -98,6 +98,18 @@ export function recallConfig(): Partial<AuthConfig> {
   }
 }
 
+/**
+ * Forgets which tenant was read last, so the next sign-in is not sent back to it. The client
+ * ID stays: an organisation using its own app registration uses it for every tenant.
+ */
+export function forgetTenant(): void {
+  try {
+    sessionStorage.removeItem(TENANT_KEY);
+  } catch {
+    // Storage refused, so there was nothing remembered to forget.
+  }
+}
+
 function readDeclined(): Record<string, string[]> {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(DECLINED_KEY) ?? '{}');

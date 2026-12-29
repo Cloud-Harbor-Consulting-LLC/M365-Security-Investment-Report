@@ -126,39 +126,22 @@ export async function signIn(config: AuthConfig, skip: readonly string[] = []): 
   // client() has already awaited handleRedirectPromise() for this instance.
   const msal = await client(config);
 
-  let result: AuthenticationResult | null = null;
+  // Always ask which account, and drop the last one's tokens first. Reusing whichever
+  // account was cached read the previous tenant again after "Start over", even with another
+  // tenant typed in: a report on the wrong tenant is far worse than one more click.
+  await msal.clearCache();
 
-  // Reuse an existing session silently rather than prompting again.
-  const account = msal.getAllAccounts()[0];
-  if (account) {
-    try {
-      result = await msal.acquireTokenSilent({ scopes: signInScopeNames, account });
-    } catch (e) {
-      if (!(e instanceof InteractionRequiredAuthError)) throw e;
-    }
-    // The session may predate a scope, or have been consented at the reduced set. Fall
-    // back to what is definitely already granted rather than forcing a prompt.
-    if (!result) {
-      try {
-        result = await msal.acquireTokenSilent({ scopes: loginScopeNames, account });
-      } catch (e) {
-        if (!(e instanceof InteractionRequiredAuthError)) throw e;
-      }
-    }
-  }
-
-  if (!result) {
-    // A popup keeps the collection progress visible behind it, which matters when a
-    // consultant is walking a customer through this on a shared screen.
-    const scopes = signInScopeNames.filter((s) => !skip.includes(s));
-    try {
-      result = await msal.loginPopup({ scopes, prompt: 'select_account' });
-    } catch (e) {
-      // Entra consent is all-or-nothing, so a declined permission fails the whole sign-in.
-      // The page offers the required set instead: a partial report beats no report.
-      if (isConsentDeclined(e)) throw new ConsentDeclinedError();
-      throw e;
-    }
+  // A popup keeps the collection progress visible behind it, which matters when a
+  // consultant is walking a customer through this on a shared screen.
+  const scopes = signInScopeNames.filter((s) => !skip.includes(s));
+  let result: AuthenticationResult;
+  try {
+    result = await msal.loginPopup({ scopes, prompt: 'select_account' });
+  } catch (e) {
+    // Entra consent is all-or-nothing, so a declined permission fails the whole sign-in.
+    // The page offers the required set instead: a partial report beats no report.
+    if (isConsentDeclined(e)) throw new ConsentDeclinedError();
+    throw e;
   }
 
   const context = toContext(result, null, config.tenantId);
