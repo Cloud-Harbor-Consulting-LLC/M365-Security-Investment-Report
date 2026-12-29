@@ -27,7 +27,8 @@ produces: see [CONTRIBUTING.md](../CONTRIBUTING.md#never-commit-or-attach-a-tena
    "Try again" and "Continue with what is already approved", and continuing produces a report
    that names what was not collected.
 3. [ ] **Once per browser.** Start over and sign in again in the same window. The declined
-   permission is not asked for a second time.
+   permission is not asked for a second time. Then start over once more and sign in to a
+   different tenant: Microsoft asks which account to use, and the report names that tenant.
 4. [ ] **Put consent back** before going on, so the remaining steps see the whole tenant.
 
 ## Collection
